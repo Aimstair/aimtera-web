@@ -123,8 +123,8 @@ supabase functions deploy admin-update-deletion-status
 
 This project uses `BrowserRouter`, so deep links must rewrite to `index.html`.
 
-1. Netlify-style rewrite is provided in `public/_redirects`.
-2. Vercel rewrites are provided in `vercel.json`.
+1. Cloudflare Workers (production): `wrangler.jsonc` sets `not_found_handling: "single-page-application"`. Security and cache headers live in `public/_headers`.
+2. Vercel (legacy): rewrites and headers are in `vercel.json`.
 3. For other hosts, configure a catch-all rewrite to `/index.html`.
 
 ## Account Deletion Verification Flow
